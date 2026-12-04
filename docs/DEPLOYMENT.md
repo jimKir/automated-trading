@@ -33,7 +33,8 @@ rebalance cadence survives the daily Fargate stop/start. Without `S3_DATA_BUCKET
 runs) it falls back to `/tmp/trading_bot_state`.
 
 The lock heartbeat is refreshed every loop; a lock older than 10 minutes is treated as stale
-and taken over. The task role already has `s3:GetObject/PutObject/DeleteObject` on the bucket.
+and taken over. If an instance finds on its heartbeat that another instance now owns the lock,
+it stops its loop instead of overwriting it. The task role already has `s3:GetObject/PutObject/DeleteObject` on the bucket.
 
 ## Deploy
 
@@ -44,6 +45,10 @@ and taken over. The task role already has `s3:GetObject/PutObject/DeleteObject` 
 ⚠️ Terraform ignores `desired_count` drift, but a Terraform apply re-creates/re-enables the
 schedules whenever `enable_schedules = true` in `envs/<env>.tfvars`, and the next 13:25 UTC
 start brings the bot back. To keep an environment paused, set `enable_schedules = false`.
+
+**Current state (2026-12-04): both environments paused** — `desired_count 0`, schedules disabled,
+`enable_schedules = false` in both tfvars. The health check reports a paused env as ⚠️ WARN,
+not ❌ FAIL. To resume one environment only: set its `enable_schedules = true` and deploy.
 
 ## Operate
 

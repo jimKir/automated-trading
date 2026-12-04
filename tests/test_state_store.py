@@ -72,3 +72,15 @@ def test_namespace_is_not_the_key():
     ns = account_namespace("PKSECRETKEYID")
     assert "PKSECRET" not in ns
     assert len(ns) == 12
+
+
+def test_heartbeat_detects_takeover(s3, tmp_path):
+    a = _store(s3, tmp_path / "a")
+    assert a.acquire_lock()
+    s3.put_object(
+        Bucket=BUCKET,
+        Key="bot_state/acct/instance.lock",
+        Body=json.dumps({"owner": "other", "heartbeat": datetime.now(UTC).isoformat()}),
+    )
+    assert a.heartbeat() is False
+    assert a.read("instance.lock")["owner"] == "other"  # did not overwrite

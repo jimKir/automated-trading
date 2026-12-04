@@ -405,7 +405,8 @@ class LiveEngine:
                 pass
 
         while self._running:
-            self._state.heartbeat()
+            if not self._state.heartbeat():
+                break
             try:
                 self._trading_cycle()
             except Exception as exc:

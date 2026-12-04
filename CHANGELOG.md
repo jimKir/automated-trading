@@ -9,7 +9,10 @@ All notable changes to the automated-trading system are documented here.
   (previously lost on every Fargate restart because `/tmp` is ephemeral).
 - Single-instance S3 lock per Alpaca account, acquired before the startup order cleanup, so a
   second bot on the same keys exits instead of cancelling the live bot's orders. Heartbeat each
-  loop; stale after 10 min.
+  loop; stale after 10 min. An instance that finds its lock taken over stops trading.
+  Verified live against the production bucket (isolated `_selftest_` prefix, cleaned up).
+- Both environments paused: `enable_schedules = false` in tfvars; health check treats a
+  disabled start schedule as WARN (paused) instead of FAIL.
 - README: invalidated pre-2026-07 backtests flagged; live paper result and 60/40 probation shown;
   universe corrected to dynamic top-9.
 - Five AWS deploy docs merged into `docs/DEPLOYMENT.md`.

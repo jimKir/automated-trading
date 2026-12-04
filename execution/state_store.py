@@ -105,14 +105,21 @@ class StateStore:
         self._s3.put_object(Bucket=self.bucket, Key=key, Body=self._lock_body())
         return True
 
-    def heartbeat(self) -> None:
-        if self.bucket and getattr(self, "owner", None):
-            try:
-                self._s3.put_object(
-                    Bucket=self.bucket, Key=f"{self.prefix}/instance.lock", Body=self._lock_body()
-                )
-            except Exception as e:
-                log.warning(f"[LOCK] Heartbeat failed: {e}")
+    def heartbeat(self) -> bool:
+        """Refresh the lock. Return False if another instance has taken it over."""
+        if not (self.bucket and getattr(self, "owner", None)):
+            return True
+        try:
+            held = self.read("instance.lock") or {}
+            if held.get("owner") not in (None, self.owner):
+                log.error(f"[LOCK] Lost to {held.get('owner')} — this instance must stop")
+                return False
+            self._s3.put_object(
+                Bucket=self.bucket, Key=f"{self.prefix}/instance.lock", Body=self._lock_body()
+            )
+        except Exception as e:
+            log.warning(f"[LOCK] Heartbeat failed: {e}")
+        return True
 
     def release_lock(self) -> None:
         if self.bucket and getattr(self, "owner", None):

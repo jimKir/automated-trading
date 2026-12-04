@@ -6,7 +6,7 @@ A production-grade multi-factor momentum + mean-reversion strategy with regime-a
 signal blending, credit-enhanced choppy regime detection, and multi-layer risk management.
 
 **Status:** Paper trading **paused** (Dec 2026) — on probation vs 60/40 SPY/AGG; probation being extended while fixes land  
-**Live paper result (2026-04-22 → 2026-12-03):** −2.16%, Sharpe −0.57, MaxDD −6.9% — vs 60/40 +1.85%, SPY +4.41% (source: `docs/data/snapshot.json`)  
+**Live paper result (2026-04-22 → 2026-12-04):** −2.06%, Sharpe −0.56, MaxDD −6.9% — vs 60/40 +1.89%, SPY +4.46% (source: `docs/data/snapshot.json`)  
 **Backtests:** all results dated before 2026-07 are **invalid** (entry-day mark-to-market bug, see [fix_on_probation_2026_07.md](docs/fix_on_probation_2026_07.md)). Corrected 2026 YTD: +2.99%, Sharpe 0.03 vs 60/40 Sharpe 0.32  
 **Leakage audit:** 46/46 tests passed — zero future knowledge leakage confirmed
 
@@ -318,7 +318,7 @@ Run: `python -m pytest tests/test_leakage_audit.py -v`
 |---|---|---|
 | OOS validation | INVALIDATED | Pre-2026-07 backtests hit the entry-day MTM bug; corrected YTD Sharpe 0.03 |
 | Leakage audit | PASSED | 46/46 tests, zero lookahead |
-| Paper trading | PROBATION | Must beat 60/40 SPY/AGG Sharpe; currently −4.0pp behind on return |
+| Paper trading | PROBATION | Must beat 60/40 SPY/AGG Sharpe; currently −4.4pp behind on return |
 | Live capital | WAIT | All 6 paper trading criteria met (see below) |
 
 ### Paper Trading → Live Capital Criteria
@@ -328,7 +328,7 @@ Full escalation rules and daily checklists in the [paper trading runbook](docs/p
 
 | # | Metric | Threshold | Current | Status |
 |---|---|---|---|---|
-| 1 | Annualised Sharpe | > 0.50 | −0.57 | Failing |
+| 1 | Annualised Sharpe | > 0.50 | −0.56 | Failing |
 | 2 | Max Drawdown | < 15% | 6.9% | Passing |
 | 3 | Drawdown Recovery | >= 1 episode | — | Pending |
 | 4 | Win Rate | > 50% | — | Pending |

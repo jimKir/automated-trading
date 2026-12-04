@@ -6,7 +6,7 @@
 environment      = "production"
 trading_mode     = "paper"           # still paper trading — switch to "live" when ready
 desired_count    = 1                 # running by default (EventBridge manages scaling)
-enable_schedules = true              # auto start/stop on market hours
+enable_schedules = false             # PAUSED 2026-12-04 — set true to resume market-hours trading
 
 # Resources
 task_cpu    = "512"
