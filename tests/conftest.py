@@ -30,6 +30,13 @@ except ImportError:
     _HAS_MARKET_DATA = False
 
 
+@pytest.fixture(autouse=True)
+def _isolated_bot_state(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Keep LiveEngine state files per-test and off S3 (no shared /tmp pollution)."""
+    monkeypatch.setenv("TRADING_BOT_STATE_DIR", str(tmp_path / "bot_state"))
+    monkeypatch.delenv("S3_DATA_BUCKET", raising=False)
+
+
 @pytest.fixture
 def tmp_dir(tmp_path: Path) -> Path:
     """Provide a temporary directory."""

@@ -111,7 +111,7 @@ jobs:
         run: |
           pip install --quiet -r requirements.lock
           pip install --quiet -e .
-          pip install --quiet pytest pytest-cov
+          pip install --quiet pytest pytest-cov moto
 
       - name: Run unit tests
         run: |

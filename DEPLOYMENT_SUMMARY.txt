@@ -171,7 +171,7 @@ New (Ready to Deploy):
   • infra/terraform/aws/envs/production.tfvars (always-on config)
   • infra/terraform/aws/envs/paper.tfvars (on-demand config)
   • Dockerfile (Java 17 for H2O, Python 3.11, boto3 included)
-  • AWS_DEPLOYMENT_GUIDE.md (comprehensive reference)
+  • docs/DEPLOYMENT.md (comprehensive reference)
 
 ═══════════════════════════════════════════════════════════════════════════════
 

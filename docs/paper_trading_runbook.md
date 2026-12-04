@@ -383,7 +383,7 @@ After 12 months of paper trading, evaluate against these thresholds:
 | Correlation to Backtest | > 0.60 | Compare paper returns to WF OOS returns for same period |
 | System Uptime | > 95% | Fraction of trading days where system ran without manual intervention |
 
-If all thresholds are met, proceed to live capital deployment per `DEPLOY_AWS.md`.
+If all thresholds are met, proceed to live capital deployment per `docs/DEPLOYMENT.md`.
 If any threshold fails, extend paper trading or review strategy assumptions.
 
 ---
