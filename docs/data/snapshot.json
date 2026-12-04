@@ -1,30 +1,30 @@
 {
-  "last_updated": "2026-12-03T15:40:14Z",
+  "last_updated": "2026-12-04T08:46:34Z",
   "inception_date": "2026-04-22",
   "inception_note": "Re-baselined 2026-04-22 per strategy review \u2014 bot had zero trading activity Mar 24\u2013Apr 21 (dead deployment period)",
   "probation_deadline": "2026-10-31",
   "probation_benchmark": "60/40",
   "account": {
-    "equity": 97936.18,
+    "equity": 97616.06,
     "cash": 51916.12,
-    "long_market_value": 46020.06,
-    "day_change": -94.01,
-    "day_change_pct": -0.1,
-    "total_return_pct": -2.16
+    "long_market_value": 45699.94,
+    "day_change": -414.13,
+    "day_change_pct": -0.42,
+    "total_return_pct": -2.48
   },
   "benchmarks": {
-    "spy_return_pct": 4.41,
-    "qqq_return_pct": 1.92,
-    "sixty_forty_return_pct": 1.85,
-    "vs_spy_pp": -6.57,
-    "vs_qqq_pp": -4.08,
-    "vs_6040_pp": -4.01
+    "spy_return_pct": 4.46,
+    "qqq_return_pct": 2.82,
+    "sixty_forty_return_pct": 1.89,
+    "vs_spy_pp": -6.93,
+    "vs_qqq_pp": -5.3,
+    "vs_6040_pp": -4.36
   },
   "metrics": {
-    "total_return_pct": -2.1,
+    "total_return_pct": -2.06,
     "max_drawdown_pct": -6.9,
-    "sharpe": -0.57,
-    "volatility_pct": 7.14,
+    "sharpe": -0.56,
+    "volatility_pct": 7.11,
     "trades_total": 31,
     "win_rate_pct": null
   },
@@ -896,89 +896,96 @@
       "spy": 104.41,
       "qqq": 101.92,
       "sixty_forty": 101.85
+    },
+    {
+      "date": "2026-12-03",
+      "bot": 97.94,
+      "spy": 104.46,
+      "qqq": 102.82,
+      "sixty_forty": 101.89
     }
   ],
   "positions": [
     {
       "symbol": "XLK",
       "qty": 26.432812,
-      "market_value": 4376.48,
+      "market_value": 4282.12,
       "avg_entry_price": 176.19,
-      "current_price": 165.57,
-      "unrealized_pl": -280.74,
-      "unrealized_pl_pct": -6.03
-    },
-    {
-      "symbol": "VGK",
-      "qty": 70.473079,
-      "market_value": 6086.41,
-      "avg_entry_price": 89.85,
-      "current_price": 86.36,
-      "unrealized_pl": -245.89,
-      "unrealized_pl_pct": -3.88
-    },
-    {
-      "symbol": "SPY",
-      "qty": 11.563493,
-      "market_value": 8506.45,
-      "avg_entry_price": 755.87,
-      "current_price": 735.63,
-      "unrealized_pl": -234.09,
-      "unrealized_pl_pct": -2.68
+      "current_price": 162.0,
+      "unrealized_pl": -375.1,
+      "unrealized_pl_pct": -8.05
     },
     {
       "symbol": "QQQ",
       "qty": 10.388933,
-      "market_value": 6944.07,
+      "market_value": 6830.62,
       "avg_entry_price": 687.52,
-      "current_price": 668.41,
-      "unrealized_pl": -198.58,
-      "unrealized_pl_pct": -2.78
+      "current_price": 657.49,
+      "unrealized_pl": -312.03,
+      "unrealized_pl_pct": -4.37
+    },
+    {
+      "symbol": "SPY",
+      "qty": 11.563493,
+      "market_value": 8465.52,
+      "avg_entry_price": 755.87,
+      "current_price": 732.09,
+      "unrealized_pl": -275.03,
+      "unrealized_pl_pct": -3.15
+    },
+    {
+      "symbol": "VGK",
+      "qty": 70.473079,
+      "market_value": 6090.99,
+      "avg_entry_price": 89.85,
+      "current_price": 86.43,
+      "unrealized_pl": -241.31,
+      "unrealized_pl_pct": -3.81
     },
     {
       "symbol": "XLE",
       "qty": 67.10655,
-      "market_value": 4232.41,
+      "market_value": 4221.0,
       "avg_entry_price": 65.89,
-      "current_price": 63.07,
-      "unrealized_pl": -189.47,
-      "unrealized_pl_pct": -4.29
-    },
-    {
-      "symbol": "IWM",
-      "qty": 21.141838,
-      "market_value": 5823.94,
-      "avg_entry_price": 282.06,
-      "current_price": 275.47,
-      "unrealized_pl": -139.33,
-      "unrealized_pl_pct": -2.34
-    },
-    {
-      "symbol": "XLF",
-      "qty": 67.10655,
-      "market_value": 3775.08,
-      "avg_entry_price": 57.75,
-      "current_price": 56.26,
-      "unrealized_pl": -100.35,
-      "unrealized_pl_pct": -2.59
+      "current_price": 62.9,
+      "unrealized_pl": -200.88,
+      "unrealized_pl_pct": -4.54
     },
     {
       "symbol": "EEM",
       "qty": 71.729945,
-      "market_value": 4322.09,
+      "market_value": 4217.0,
       "avg_entry_price": 61.47,
-      "current_price": 60.26,
-      "unrealized_pl": -87.36,
-      "unrealized_pl_pct": -1.98
+      "current_price": 58.79,
+      "unrealized_pl": -192.44,
+      "unrealized_pl_pct": -4.36
+    },
+    {
+      "symbol": "IWM",
+      "qty": 21.141838,
+      "market_value": 5820.35,
+      "avg_entry_price": 282.06,
+      "current_price": 275.3,
+      "unrealized_pl": -142.92,
+      "unrealized_pl_pct": -2.4
+    },
+    {
+      "symbol": "XLF",
+      "qty": 67.10655,
+      "market_value": 3815.01,
+      "avg_entry_price": 57.75,
+      "current_price": 56.85,
+      "unrealized_pl": -60.42,
+      "unrealized_pl_pct": -1.56
     },
     {
       "symbol": "TLT",
       "qty": 24.410566,
-      "market_value": 1952.36,
+      "market_value": 1957.24,
       "avg_entry_price": 81.44,
-      "current_price": 79.98,
-      "unrealized_pl": -35.53,
-      "unrealized_pl_pct": -1.79
+      "current_price": 80.18,
+      "unrealized_pl": -30.65,
+      "unrealized_pl_pct": -1.54
     }
   ],
   "recent_orders": [
