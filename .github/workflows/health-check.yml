@@ -48,7 +48,7 @@ jobs:
           declare -A VERBOSE_DATA  # env:check -> raw JSON
 
           pass() { RESULTS["$1"]="PASS"; DETAILS["$1"]="$2"; }
-          warn() { RESULTS["$1"]="WARN"; DETAILS["$1"]="$2"; [ "$OVERALL" = "HEALTHY" ] && OVERALL="WARN"; }
+          warn() { RESULTS["$1"]="WARN"; DETAILS["$1"]="$2"; if [ "$OVERALL" = "HEALTHY" ]; then OVERALL="WARN"; fi; }
           fail() { RESULTS["$1"]="FAIL"; DETAILS["$1"]="$2"; OVERALL="UNHEALTHY"; }
           status_icon() {
             case "${RESULTS[$1]}" in
