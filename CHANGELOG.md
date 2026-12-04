@@ -2,6 +2,22 @@
 
 All notable changes to the automated-trading system are documented here.
 
+## [2026-12-04] — Durable state on S3, single-instance lock, docs truth-up
+
+- `execution/state_store.py`: rebalance timestamp, daily turnover and re-entry date are
+  mirrored to `s3://$S3_DATA_BUCKET/bot_state/<account-hash>/` and read back on startup
+  (previously lost on every Fargate restart because `/tmp` is ephemeral).
+- Single-instance S3 lock per Alpaca account, acquired before the startup order cleanup, so a
+  second bot on the same keys exits instead of cancelling the live bot's orders. Heartbeat each
+  loop; stale after 10 min. An instance that finds its lock taken over stops trading.
+  Verified live against the production bucket (isolated `_selftest_` prefix, cleaned up).
+- Both environments paused: `enable_schedules = false` in tfvars; production deploy honours it
+  (pushes image, keeps desired_count 0, skips running-task smoke tests); health check treats a
+  disabled start schedule as WARN (paused) instead of FAIL.
+- README: invalidated pre-2026-07 backtests flagged; live paper result and 60/40 probation shown;
+  universe corrected to dynamic top-9.
+- Five AWS deploy docs merged into `docs/DEPLOYMENT.md`.
+
 ## [2026-04-16] — Tune capital management to 92% deployed
 
 OOS backtest comparison showed 92% deployed (5% hedge reserve + 3% min cash floor)

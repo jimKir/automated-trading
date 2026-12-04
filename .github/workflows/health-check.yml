@@ -88,10 +88,21 @@ jobs:
           echo "::endgroup::"
 
           # ── Per-environment checks ───────────────────────────────────────
+          MARKET_EXPECTED="$BOT_EXPECTED"
           for ENV in $ENVS; do
             CLUSTER="trading-bot-${ENV}-cluster"
             SERVICE="trading-bot-${ENV}-service"
             KEY="${ENV}"
+
+            # Intentionally paused = start schedule missing/disabled. Report as WARN, not FAIL.
+            START_STATE=$(aws scheduler get-schedule --name "trading-bot-${ENV}-start" \
+              --query State --output text 2>/dev/null || echo "NOT_FOUND")
+            if [ "$START_STATE" = "ENABLED" ]; then
+              PAUSED=false; BOT_EXPECTED="$MARKET_EXPECTED"
+            else
+              PAUSED=true; BOT_EXPECTED="paused"
+              echo "::notice::$ENV is paused (start schedule $START_STATE)"
+            fi
 
             # ── 1. ECS Service Health ──────────────────────────────────────
             echo "::group::ECS Service — $ENV"
@@ -164,7 +175,9 @@ jobs:
                 ISSUES="${ISSUES:+$ISSUES; }DesiredCount=$SCHED_DESIRED (expected $EXPECTED_DESIRED)"
               fi
 
-              if [ -n "$ISSUES" ]; then
+              if [ -n "$ISSUES" ] && [ "$PAUSED" = true ]; then
+                warn "$CHECK_KEY" "paused: $ISSUES"
+              elif [ -n "$ISSUES" ]; then
                 fail "$CHECK_KEY" "$ISSUES"
               else
                 pass "$CHECK_KEY" "ENABLED, $SCHED_CRON, DesiredCount=$SCHED_DESIRED"

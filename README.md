@@ -5,32 +5,36 @@
 A production-grade multi-factor momentum + mean-reversion strategy with regime-aware
 signal blending, credit-enhanced choppy regime detection, and multi-layer risk management.
 
-**Status:** Paper trading  
-**Last validated:** April 13, 2026  
-**Walk-forward 12M OOS (Apr 2025–Apr 2026):** Sharpe 3.01, CAGR +58.1%, MaxDD –7.0%  
+**Status:** Paper trading **paused** (Dec 2026) — on probation vs 60/40 SPY/AGG; probation being extended while fixes land  
+**Live paper result (2026-04-22 → 2026-12-04):** −2.06%, Sharpe −0.56, MaxDD −6.9% — vs 60/40 +1.89%, SPY +4.46% (source: `docs/data/snapshot.json`)  
+**Backtests:** all results dated before 2026-07 are **invalid** (entry-day mark-to-market bug, see [fix_on_probation_2026_07.md](docs/fix_on_probation_2026_07.md)). Corrected 2026 YTD: +2.99%, Sharpe 0.03 vs 60/40 Sharpe 0.32  
 **Leakage audit:** 46/46 tests passed — zero future knowledge leakage confirmed
 
 ---
 
 ## Strategy Overview
 
-The strategy selects the top quartile of a 20-stock point-in-time universe each week,
+The strategy ranks a dynamic universe by 63-day momentum and holds the top 9 (currently liquid ETFs),
 using a composite score of five regime-conditional factors. Weights were fitted on
 2018–2022 in-sample data and have been frozen since — no refitting during OOS.
 
 | Component | Detail |
 |---|---|
-| Universe | 20 stocks per year, point-in-time (PIT) |
+| Universe | Dynamic, top 9 by 63d momentum, monthly rerank (`dynamic_universe` in settings) |
 | Signals | TS momentum, mean reversion, MACD, RSI, PMO (bear only) |
 | Regime | Bull (VIX < 20 AND SPY > 200MA) / Bear |
-| Selection | Top quartile by composite score |
+| Selection | Top 9 by composite score |
 | Weighting | Equal weight |
-| Rebalance | Weekly (last trading day of each week) |
+| Rebalance | Adaptive: biweekly, weekly when choppy score ≥ 0.17 (24h minimum interval) |
 | Cost model | 0.126% round-trip × 52 weeks × 30% turnover = 1.97%/yr drag |
 
 ---
 
-## Validated Performance
+## Historical Backtests (INVALIDATED)
+
+> ⚠️ Every number in this section predates the entry-day mark-to-market fix (2026-07) and
+> overstates both return and risk. Kept for history only — do not use for decisions.
+> Current evidence: live paper result above and [fix_on_probation_2026_07.md](docs/fix_on_probation_2026_07.md).
 
 ### Walk-Forward 12-Month OOS (Apr 14, 2025 → Apr 11, 2026)
 
@@ -76,7 +80,7 @@ Locked IS parameters (2018–2022). No refitting. 4 non-overlapping quarterly fo
 ```
 Market Data (yfinance / Alpaca / CCXT / Databento)
         │
-DynamicUniverseScanner  ←→  PIT Universe (20 stocks/year)
+DynamicUniverseScanner  ←→  Dynamic universe (top 9, 63d momentum)
         │
 SignalGenerator (5 core factors: ts_mom, mr, macd, rsi, pmo)
         │
@@ -182,7 +186,7 @@ automated-trading/
 ├── docs/
 │   └── options_hedge_analysis.md # Options hedge analysis (REJECTED)
 ├── deploy/
-│   └── aws_setup.md              # ECS Fargate deployment guide
+│   └── deploy_aws.sh             # ECR push + ECS setup (guide: docs/DEPLOYMENT.md)
 ├── Dockerfile                    # Production container
 ├── docker-compose.yml            # Local Docker setup
 └── infra/terraform/              # AWS Terraform IaC
@@ -312,9 +316,9 @@ Run: `python -m pytest tests/test_leakage_audit.py -v`
 
 | Milestone | Status | Criteria |
 |---|---|---|
-| OOS validation | PASSED | Walk-forward 12M Sharpe 3.01, 4/4 folds positive |
+| OOS validation | INVALIDATED | Pre-2026-07 backtests hit the entry-day MTM bug; corrected YTD Sharpe 0.03 |
 | Leakage audit | PASSED | 46/46 tests, zero lookahead |
-| Paper trading | STARTING | — |
+| Paper trading | PROBATION | Must beat 60/40 SPY/AGG Sharpe; currently −4.4pp behind on return |
 | Live capital | WAIT | All 6 paper trading criteria met (see below) |
 
 ### Paper Trading → Live Capital Criteria
@@ -324,8 +328,8 @@ Full escalation rules and daily checklists in the [paper trading runbook](docs/p
 
 | # | Metric | Threshold | Current | Status |
 |---|---|---|---|---|
-| 1 | Annualised Sharpe | > 0.50 | — | Pending |
-| 2 | Max Drawdown | < 15% | — | Pending |
+| 1 | Annualised Sharpe | > 0.50 | −0.56 | Failing |
+| 2 | Max Drawdown | < 15% | 6.9% | Passing |
 | 3 | Drawdown Recovery | >= 1 episode | — | Pending |
 | 4 | Win Rate | > 50% | — | Pending |
 | 5 | Correlation to Backtest | > 0.60 | — | Pending |
@@ -339,11 +343,10 @@ Full escalation rules and daily checklists in the [paper trading runbook](docs/p
 # Docker
 docker-compose up
 
-# AWS ECS Fargate (~$11/month)
-./deploy/deploy_aws.sh
+# AWS ECS Fargate — Terraform in infra/terraform, deployed by GitHub Actions
 ```
 
-See [DEPLOY_AWS.md](DEPLOY_AWS.md) and [deploy/aws_setup.md](deploy/aws_setup.md) for details.
+See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) — the single deployment guide.
 
 ---
 
@@ -356,7 +359,7 @@ Master config: `config/settings.yaml`
 | `capital` | `initial_equity: 25000`, `max_portfolio_heat: 0.75` |
 | `risk` | `max_position_pct: 0.15`, `daily_loss_limit: 0.08`, `max_drawdown_halt: 0.15` |
 | `strategy` | `lookback_fast: 20`, `lookback_slow: 60`, `zscore_entry: 2.0` |
-| `dynamic_universe` | `top_n: 20`, `adaptive_caps: true`, `equity_cap: 60–90%` |
+| `dynamic_universe` | `top_n: 9`, `momentum_window: 63`, `adaptive_caps: true`, `equity_cap: 60–90%` |
 
 ---
 

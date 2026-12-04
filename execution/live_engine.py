@@ -8,7 +8,6 @@ generates signals, computes orders, and executes.
 
 from __future__ import annotations
 
-import json as _json
 import signal
 import sys
 import time
@@ -27,6 +26,7 @@ import pandas as pd
 from core.portfolio import Portfolio
 from data.feed import DataFeed
 from execution.broker_base import BrokerBase, Order, OrderSide, OrderStatus, OrderType
+from execution.state_store import StateStore, account_namespace
 from execution.tradeable_universe import TradeableUniverse
 from monitoring.alerting import AlertManager
 from monitoring.anomaly_detector import AnomalyDetector
@@ -157,8 +157,8 @@ class LiveEngine:
         self._reentry_start_date: str | None = None  # UTC date string
 
         # ── State persistence directory ───────────────────────────────────
-        self._state_dir = Path("/tmp/trading_bot_state")  # noqa: S108
-        self._state_dir.mkdir(parents=True, exist_ok=True)
+        # Local files + S3 mirror (S3_DATA_BUCKET) so state survives Fargate restarts.
+        self._state = StateStore(account_namespace(getattr(self.broker, "api_key", "") or ""))
 
         # Load persisted last-rebalance timestamp (survives ECS restarts)
         self._load_persisted_rebalance_ts()
@@ -184,7 +184,11 @@ class LiveEngine:
             except Exception as e:
                 log.warning(f"Could not seed _last_rebalance from broker: {e}")
 
-        # ── Instance guard: cancel stale orders from crashed instances ────
+        # ── Instance guard: one bot per broker account ────────────────────
+        # Acquire the account lock BEFORE touching orders, so a second bot on
+        # the same Alpaca keys exits instead of cancelling the live bot's orders.
+        if not dry_run and not self._state.acquire_lock():
+            raise RuntimeError("Another bot instance holds the account lock")
         self._cleanup_stale_orders()
 
         # ── Recent-fills cooldown: skip first rebalance if prior instance
@@ -401,6 +405,8 @@ class LiveEngine:
                 pass
 
         while self._running:
+            if not self._state.heartbeat():
+                break
             try:
                 self._trading_cycle()
             except Exception as exc:
@@ -409,6 +415,7 @@ class LiveEngine:
             log.info(f"Sleeping {loop_interval_seconds}s...")
             time.sleep(loop_interval_seconds)
 
+        self._state.release_lock()
         self.broker.disconnect()
         log.info("Trading engine stopped.")
 
@@ -1225,17 +1232,15 @@ class LiveEngine:
     def _persist_rebalance_ts(self, ts: datetime) -> None:
         """Write last-rebalance timestamp to disk so it survives restarts."""
         try:
-            path = self._state_dir / "last_rebalance.json"
-            path.write_text(_json.dumps({"ts": ts.isoformat()}))
+            self._state.write("last_rebalance.json", {"ts": ts.isoformat()})
         except Exception as e:
             log.debug(f"Failed to persist rebalance ts: {e}")
 
     def _load_persisted_rebalance_ts(self) -> None:
         """Load persisted last-rebalance timestamp from disk."""
         try:
-            path = self._state_dir / "last_rebalance.json"
-            if path.exists():
-                data = _json.loads(path.read_text())
+            data = self._state.read("last_rebalance.json")
+            if data:
                 ts = datetime.fromisoformat(data["ts"])
                 if ts.tzinfo is None:
                     ts = ts.replace(tzinfo=UTC)
@@ -1249,14 +1254,12 @@ class LiveEngine:
     def _persist_daily_turnover(self) -> None:
         """Persist daily turnover state to disk."""
         try:
-            path = self._state_dir / "daily_turnover.json"
-            path.write_text(
-                _json.dumps(
-                    {
-                        "date": self._turnover_date,
-                        "gross_traded_usd": self._daily_gross_traded_usd,
-                    }
-                )
+            self._state.write(
+                "daily_turnover.json",
+                {
+                    "date": self._turnover_date,
+                    "gross_traded_usd": self._daily_gross_traded_usd,
+                },
             )
         except Exception as e:
             log.debug(f"Failed to persist turnover: {e}")
@@ -1264,9 +1267,8 @@ class LiveEngine:
     def _load_persisted_turnover(self) -> None:
         """Load persisted daily turnover from disk."""
         try:
-            path = self._state_dir / "daily_turnover.json"
-            if path.exists():
-                data = _json.loads(path.read_text())
+            data = self._state.read("daily_turnover.json")
+            if data:
                 today_str = datetime.now(UTC).strftime("%Y-%m-%d")
                 if data.get("date") == today_str:
                     self._daily_gross_traded_usd = float(data.get("gross_traded_usd", 0))
@@ -1281,17 +1283,15 @@ class LiveEngine:
     def _persist_reentry_date(self) -> None:
         """Persist re-entry start date to disk."""
         try:
-            path = self._state_dir / "reentry_start.json"
-            path.write_text(_json.dumps({"date": self._reentry_start_date}))
+            self._state.write("reentry_start.json", {"date": self._reentry_start_date})
         except Exception as e:
             log.debug(f"Failed to persist reentry date: {e}")
 
     def _load_persisted_reentry_date(self) -> None:
         """Load persisted re-entry start date from disk."""
         try:
-            path = self._state_dir / "reentry_start.json"
-            if path.exists():
-                data = _json.loads(path.read_text())
+            data = self._state.read("reentry_start.json")
+            if data:
                 d = data.get("date")
                 if d:
                     self._reentry_start_date = d

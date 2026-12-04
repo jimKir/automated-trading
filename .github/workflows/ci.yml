@@ -111,7 +111,7 @@ jobs:
         run: |
           pip install --quiet -r requirements.lock
           pip install --quiet -e .
-          pip install --quiet pytest pytest-cov
+          pip install --quiet pytest pytest-cov moto
 
       - name: Run unit tests
         run: |
@@ -578,6 +578,18 @@ jobs:
         with:
           terraform_version: "1.7.0"
 
+      - name: Detect paused mode
+        id: mode
+        # enable_schedules = false in envs/production.tfvars means the bot is intentionally
+        # paused: ship image + infra, keep desired_count 0, skip running-task smoke tests.
+        run: |
+          if grep -Eq '^enable_schedules *= *false' infra/terraform/aws/envs/production.tfvars; then
+            echo "paused=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::Production is PAUSED — deploying with desired_count 0"
+          else
+            echo "paused=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Terraform apply (production)
         working-directory: infra/terraform/aws
         env:
@@ -597,12 +609,13 @@ jobs:
           aws ecs update-service \
             --cluster $CLUSTER \
             --service $SERVICE \
-            --desired-count 1 \
+            --desired-count ${{ steps.mode.outputs.paused == 'true' && '0' || '1' }} \
             --force-new-deployment \
             --region eu-north-1
           echo "Deployed production: $CLUSTER / $SERVICE @ ${{ github.sha }}"
 
       - name: Wait for ECS service to stabilize
+        if: steps.mode.outputs.paused != 'true'
         id: health-check
         run: |
           CLUSTER="trading-bot-production-cluster"
@@ -636,6 +649,7 @@ jobs:
           exit 1
 
       - name: "Smoke test: Verify ECS task health"
+        if: steps.mode.outputs.paused != 'true'
         run: |
           CLUSTER="trading-bot-production-cluster"
           SERVICE="trading-bot-production-service"
@@ -709,6 +723,7 @@ jobs:
           echo "ECS task health check passed."
 
       - name: "Smoke test: Verify ChoppyDetector initialization"
+        if: steps.mode.outputs.paused != 'true'
         run: |
           CLUSTER="trading-bot-production-cluster"
           SERVICE="trading-bot-production-service"
@@ -822,6 +837,7 @@ jobs:
           echo "|---|---|" >> $GITHUB_STEP_SUMMARY
           echo "| Commit | \`${{ github.sha }}\` |" >> $GITHUB_STEP_SUMMARY
           echo "| Environment | **production** (always active) |" >> $GITHUB_STEP_SUMMARY
+          echo "| Paused | ${{ steps.mode.outputs.paused }} (desired_count 0, no schedules when true) |" >> $GITHUB_STEP_SUMMARY
           echo "| Schedules | EventBridge market-hours (14:25–21:05 UTC) |" >> $GITHUB_STEP_SUMMARY
           echo "| Region | eu-north-1 |" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
