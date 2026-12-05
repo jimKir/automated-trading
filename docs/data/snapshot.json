@@ -1,30 +1,30 @@
 {
-  "last_updated": "2026-12-04T21:23:38Z",
+  "last_updated": "2026-12-05T02:59:26Z",
   "inception_date": "2026-04-22",
   "inception_note": "Re-baselined 2026-04-22 per strategy review \u2014 bot had zero trading activity Mar 24\u2013Apr 21 (dead deployment period)",
   "probation_deadline": "2026-10-31",
   "probation_benchmark": "60/40",
   "account": {
-    "equity": 97490.48,
+    "equity": 97440.38,
     "cash": 51916.12,
-    "long_market_value": 45574.36,
-    "day_change": -621.43,
-    "day_change_pct": -0.63,
-    "total_return_pct": -2.6
+    "long_market_value": 45524.26,
+    "day_change": -671.53,
+    "day_change_pct": -0.68,
+    "total_return_pct": -2.65
   },
   "benchmarks": {
-    "spy_return_pct": 4.46,
-    "qqq_return_pct": 2.82,
-    "sixty_forty_return_pct": 1.89,
-    "vs_spy_pp": -7.06,
-    "vs_qqq_pp": -5.42,
-    "vs_6040_pp": -4.49
+    "spy_return_pct": 2.89,
+    "qqq_return_pct": 0.11,
+    "sixty_forty_return_pct": 1.79,
+    "vs_spy_pp": -5.54,
+    "vs_qqq_pp": -2.76,
+    "vs_6040_pp": -4.44
   },
   "metrics": {
-    "total_return_pct": -2.06,
+    "total_return_pct": -1.98,
     "max_drawdown_pct": -6.9,
-    "sharpe": -0.56,
-    "volatility_pct": 7.11,
+    "sharpe": -0.53,
+    "volatility_pct": 7.09,
     "trades_total": 31,
     "win_rate_pct": null
   },
@@ -41,266 +41,266 @@
       "bot": 100.1,
       "spy": 99.61,
       "qqq": 99.44,
-      "sixty_forty": 99.7
+      "sixty_forty": 99.77
     },
     {
       "date": "2026-04-24",
       "bot": 99.98,
       "spy": 100.38,
       "qqq": 101.34,
-      "sixty_forty": 100.22
+      "sixty_forty": 100.23
     },
     {
       "date": "2026-04-28",
       "bot": 100.23,
       "spy": 100.07,
       "qqq": 100.37,
-      "sixty_forty": 99.96
+      "sixty_forty": 100.04
     },
     {
       "date": "2026-04-29",
       "bot": 100.33,
       "spy": 100.05,
       "qqq": 100.99,
-      "sixty_forty": 99.77
+      "sixty_forty": 100.03
     },
     {
       "date": "2026-04-30",
       "bot": 100.47,
       "spy": 101.05,
       "qqq": 101.93,
-      "sixty_forty": 100.42
+      "sixty_forty": 100.63
     },
     {
       "date": "2026-05-01",
       "bot": 101.3,
       "spy": 101.33,
       "qqq": 102.91,
-      "sixty_forty": 100.64
+      "sixty_forty": 100.8
     },
     {
       "date": "2026-05-05",
       "bot": 101.28,
       "spy": 101.77,
       "qqq": 104.05,
-      "sixty_forty": 100.85
+      "sixty_forty": 101.06
     },
     {
       "date": "2026-05-06",
       "bot": 101.33,
       "spy": 103.18,
       "qqq": 106.21,
-      "sixty_forty": 101.87
+      "sixty_forty": 101.9
     },
     {
       "date": "2026-05-07",
       "bot": 101.93,
       "spy": 102.86,
       "qqq": 106.08,
-      "sixty_forty": 101.58
+      "sixty_forty": 101.71
     },
     {
       "date": "2026-05-08",
       "bot": 101.36,
       "spy": 103.71,
       "qqq": 108.57,
-      "sixty_forty": 102.18
+      "sixty_forty": 102.22
     },
     {
       "date": "2026-05-12",
       "bot": 101.77,
       "spy": 103.79,
       "qqq": 107.96,
-      "sixty_forty": 102.0
+      "sixty_forty": 102.27
     },
     {
       "date": "2026-05-13",
       "bot": 101.79,
       "spy": 104.37,
       "qqq": 109.1,
-      "sixty_forty": 102.37
+      "sixty_forty": 102.62
     },
     {
       "date": "2026-05-14",
       "bot": 102.05,
       "spy": 105.2,
       "qqq": 109.87,
-      "sixty_forty": 102.85
+      "sixty_forty": 103.11
     },
     {
       "date": "2026-05-15",
       "bot": 102.14,
       "spy": 103.93,
       "qqq": 108.22,
-      "sixty_forty": 101.84
+      "sixty_forty": 102.35
     },
     {
       "date": "2026-05-19",
       "bot": 101.67,
       "spy": 103.17,
       "qqq": 107.09,
-      "sixty_forty": 101.22
+      "sixty_forty": 101.89
     },
     {
       "date": "2026-05-20",
       "bot": 101.85,
       "spy": 104.22,
       "qqq": 108.86,
-      "sixty_forty": 102.09
+      "sixty_forty": 102.53
     },
     {
       "date": "2026-05-21",
       "bot": 102.3,
       "spy": 104.43,
       "qqq": 109.07,
-      "sixty_forty": 102.27
+      "sixty_forty": 102.65
     },
     {
       "date": "2026-05-22",
       "bot": 102.61,
       "spy": 104.84,
       "qqq": 109.53,
-      "sixty_forty": 102.55
+      "sixty_forty": 102.9
     },
     {
       "date": "2026-05-27",
       "bot": 103.17,
       "spy": 105.52,
       "qqq": 111.35,
-      "sixty_forty": 103.1
+      "sixty_forty": 103.3
     },
     {
       "date": "2026-05-28",
       "bot": 103.16,
       "spy": 106.1,
       "qqq": 112.29,
-      "sixty_forty": 103.53
+      "sixty_forty": 103.65
     },
     {
       "date": "2026-05-29",
       "bot": 103.32,
       "spy": 106.37,
       "qqq": 112.7,
-      "sixty_forty": 103.71
+      "sixty_forty": 103.81
     },
     {
       "date": "2026-06-02",
       "bot": 103.24,
       "spy": 106.8,
       "qqq": 113.9,
-      "sixty_forty": 103.96
+      "sixty_forty": 104.06
     },
     {
       "date": "2026-06-03",
       "bot": 103.34,
       "spy": 106.05,
       "qqq": 113.6,
-      "sixty_forty": 103.43
+      "sixty_forty": 103.62
     },
     {
       "date": "2026-06-04",
       "bot": 103.15,
       "spy": 106.45,
       "qqq": 113.05,
-      "sixty_forty": 103.73
+      "sixty_forty": 103.86
     },
     {
       "date": "2026-06-05",
       "bot": 103.56,
       "spy": 103.7,
       "qqq": 107.62,
-      "sixty_forty": 101.92
+      "sixty_forty": 102.25
     },
     {
       "date": "2026-06-09",
       "bot": 102.13,
       "spy": 103.63,
       "qqq": 108.05,
-      "sixty_forty": 101.96
+      "sixty_forty": 102.21
     },
     {
       "date": "2026-06-10",
       "bot": 101.73,
       "spy": 102.0,
       "qqq": 105.89,
-      "sixty_forty": 100.98
+      "sixty_forty": 101.25
     },
     {
       "date": "2026-06-11",
       "bot": 101.41,
       "spy": 103.73,
       "qqq": 109.47,
-      "sixty_forty": 102.24
+      "sixty_forty": 102.26
     },
     {
       "date": "2026-06-12",
       "bot": 101.6,
       "spy": 104.29,
       "qqq": 110.11,
-      "sixty_forty": 102.51
+      "sixty_forty": 102.59
     },
     {
       "date": "2026-06-16",
       "bot": 102.16,
       "spy": 105.5,
       "qqq": 111.41,
-      "sixty_forty": 103.31
+      "sixty_forty": 103.3
     },
     {
       "date": "2026-06-17",
       "bot": 101.86,
       "spy": 104.18,
       "qqq": 110.29,
-      "sixty_forty": 102.39
+      "sixty_forty": 102.53
     },
     {
       "date": "2026-06-18",
       "bot": 101.14,
       "spy": 105.27,
       "qqq": 113.05,
-      "sixty_forty": 103.14
+      "sixty_forty": 103.16
     },
     {
       "date": "2026-06-23",
       "bot": 102.04,
       "spy": 103.41,
       "qqq": 109.06,
-      "sixty_forty": 101.98
+      "sixty_forty": 102.08
     },
     {
       "date": "2026-06-24",
       "bot": 102.14,
       "spy": 103.36,
       "qqq": 108.59,
-      "sixty_forty": 102.15
+      "sixty_forty": 102.05
     },
     {
       "date": "2026-06-25",
       "bot": 102.28,
       "spy": 103.51,
       "qqq": 109.47,
-      "sixty_forty": 102.26
+      "sixty_forty": 102.14
     },
     {
       "date": "2026-06-26",
       "bot": 102.43,
       "spy": 102.76,
       "qqq": 107.97,
-      "sixty_forty": 101.86
+      "sixty_forty": 101.7
     },
     {
       "date": "2026-06-30",
       "bot": 102.12,
       "spy": 105.27,
       "qqq": 112.53,
-      "sixty_forty": 103.18
+      "sixty_forty": 103.16
     },
     {
       "date": "2026-07-01",
       "bot": 102.73,
       "spy": 105.13,
       "qqq": 110.82,
-      "sixty_forty": 103.03
+      "sixty_forty": 103.08
     },
     {
       "date": "2026-07-02",
@@ -314,624 +314,631 @@
       "bot": 102.39,
       "spy": 105.4,
       "qqq": 108.41,
-      "sixty_forty": 103.07
+      "sixty_forty": 103.24
     },
     {
       "date": "2026-07-08",
       "bot": 101.94,
       "spy": 105.08,
       "qqq": 108.72,
-      "sixty_forty": 102.81
+      "sixty_forty": 103.05
     },
     {
       "date": "2026-07-09",
       "bot": 102.05,
       "spy": 105.97,
       "qqq": 110.53,
-      "sixty_forty": 103.39
+      "sixty_forty": 103.57
     },
     {
       "date": "2026-07-10",
       "bot": 102.57,
       "spy": 106.42,
       "qqq": 110.87,
-      "sixty_forty": 103.62
+      "sixty_forty": 103.84
     },
     {
       "date": "2026-07-14",
       "bot": 102.4,
       "spy": 105.98,
       "qqq": 109.98,
-      "sixty_forty": 103.33
+      "sixty_forty": 103.58
     },
     {
       "date": "2026-07-15",
       "bot": 102.41,
       "spy": 106.4,
       "qqq": 109.68,
-      "sixty_forty": 103.63
+      "sixty_forty": 103.83
     },
     {
       "date": "2026-07-16",
       "bot": 102.41,
       "spy": 105.83,
       "qqq": 107.88,
-      "sixty_forty": 103.29
+      "sixty_forty": 103.49
     },
     {
       "date": "2026-07-17",
       "bot": 102.16,
       "spy": 104.78,
       "qqq": 106.26,
-      "sixty_forty": 102.7
+      "sixty_forty": 102.88
     },
     {
       "date": "2026-07-21",
       "bot": 101.46,
       "spy": 105.48,
       "qqq": 108.34,
-      "sixty_forty": 102.92
+      "sixty_forty": 103.29
     },
     {
       "date": "2026-07-22",
       "bot": 101.73,
       "spy": 105.36,
       "qqq": 107.79,
-      "sixty_forty": 102.78
+      "sixty_forty": 103.22
     },
     {
       "date": "2026-07-23",
       "bot": 101.71,
       "spy": 104.06,
       "qqq": 105.74,
-      "sixty_forty": 101.92
+      "sixty_forty": 102.45
     },
     {
       "date": "2026-07-24",
       "bot": 101.34,
       "spy": 104.17,
       "qqq": 104.56,
-      "sixty_forty": 102.03
+      "sixty_forty": 102.51
     },
     {
       "date": "2026-07-28",
       "bot": 101.54,
       "spy": 104.44,
       "qqq": 103.22,
-      "sixty_forty": 102.38
+      "sixty_forty": 102.67
     },
     {
       "date": "2026-07-29",
       "bot": 101.56,
       "spy": 102.83,
       "qqq": 101.12,
-      "sixty_forty": 101.28
+      "sixty_forty": 101.73
     },
     {
       "date": "2026-07-30",
       "bot": 101.54,
       "spy": 104.55,
       "qqq": 104.46,
-      "sixty_forty": 102.33
+      "sixty_forty": 102.74
     },
     {
       "date": "2026-07-31",
       "bot": 102.02,
       "spy": 105.31,
       "qqq": 105.13,
-      "sixty_forty": 102.66
+      "sixty_forty": 103.19
     },
     {
       "date": "2026-08-04",
       "bot": 101.92,
       "spy": 108.73,
       "qqq": 110.61,
-      "sixty_forty": 104.93
+      "sixty_forty": 105.2
     },
     {
       "date": "2026-08-05",
       "bot": 102.37,
       "spy": 108.52,
       "qqq": 109.61,
-      "sixty_forty": 104.83
+      "sixty_forty": 105.07
     },
     {
       "date": "2026-08-06",
       "bot": 102.02,
       "spy": 108.34,
       "qqq": 109.21,
-      "sixty_forty": 104.61
+      "sixty_forty": 104.97
     },
     {
       "date": "2026-08-07",
       "bot": 101.54,
       "spy": 109.0,
       "qqq": 110.49,
-      "sixty_forty": 105.07
+      "sixty_forty": 105.36
     },
     {
       "date": "2026-08-11",
       "bot": 101.71,
       "spy": 108.62,
       "qqq": 109.79,
-      "sixty_forty": 104.73
+      "sixty_forty": 105.14
     },
     {
       "date": "2026-08-12",
       "bot": 101.67,
       "spy": 108.9,
       "qqq": 110.59,
-      "sixty_forty": 104.93
+      "sixty_forty": 105.3
     },
     {
       "date": "2026-08-13",
       "bot": 101.84,
       "spy": 109.66,
       "qqq": 111.87,
-      "sixty_forty": 105.49
+      "sixty_forty": 105.74
     },
     {
       "date": "2026-08-14",
       "bot": 102.24,
       "spy": 109.44,
       "qqq": 111.72,
-      "sixty_forty": 105.27
+      "sixty_forty": 105.62
     },
     {
       "date": "2026-08-18",
       "bot": 102.21,
       "spy": 108.19,
       "qqq": 109.65,
-      "sixty_forty": 104.48
+      "sixty_forty": 104.88
     },
     {
       "date": "2026-08-19",
       "bot": 102.21,
       "spy": 108.41,
       "qqq": 109.43,
-      "sixty_forty": 104.81
+      "sixty_forty": 105.01
     },
     {
       "date": "2026-08-20",
       "bot": 101.98,
       "spy": 107.5,
       "qqq": 108.64,
-      "sixty_forty": 104.14
+      "sixty_forty": 104.48
     },
     {
       "date": "2026-08-21",
       "bot": 101.8,
       "spy": 107.94,
       "qqq": 109.02,
-      "sixty_forty": 104.34
+      "sixty_forty": 104.74
     },
     {
       "date": "2026-08-25",
       "bot": 101.97,
       "spy": 107.97,
       "qqq": 108.61,
-      "sixty_forty": 104.63
+      "sixty_forty": 104.75
     },
     {
       "date": "2026-08-26",
       "bot": 101.95,
       "spy": 107.99,
       "qqq": 108.71,
-      "sixty_forty": 104.59
+      "sixty_forty": 104.77
     },
     {
       "date": "2026-08-27",
       "bot": 101.92,
       "spy": 108.7,
       "qqq": 110.2,
-      "sixty_forty": 104.99
+      "sixty_forty": 105.18
     },
     {
       "date": "2026-08-28",
       "bot": 102.04,
       "spy": 108.45,
       "qqq": 109.48,
-      "sixty_forty": 104.7
+      "sixty_forty": 105.04
     },
     {
       "date": "2026-09-01",
       "bot": 101.57,
       "spy": 107.39,
       "qqq": 108.14,
-      "sixty_forty": 103.92
+      "sixty_forty": 104.42
     },
     {
       "date": "2026-09-02",
       "bot": 101.25,
       "spy": 107.86,
       "qqq": 108.38,
-      "sixty_forty": 104.22
+      "sixty_forty": 104.69
     },
     {
       "date": "2026-09-03",
       "bot": 101.38,
       "spy": 108.99,
       "qqq": 109.67,
-      "sixty_forty": 104.92
+      "sixty_forty": 105.35
     },
     {
       "date": "2026-09-04",
       "bot": 101.52,
       "spy": 108.57,
       "qqq": 109.87,
-      "sixty_forty": 104.7
+      "sixty_forty": 105.11
     },
     {
       "date": "2026-09-09",
       "bot": 101.08,
       "spy": 107.47,
       "qqq": 109.46,
-      "sixty_forty": 103.93
+      "sixty_forty": 104.47
     },
     {
       "date": "2026-09-10",
       "bot": 100.76,
       "spy": 106.83,
       "qqq": 108.3,
-      "sixty_forty": 103.28
+      "sixty_forty": 104.09
     },
     {
       "date": "2026-09-11",
       "bot": 100.03,
       "spy": 107.74,
       "qqq": 109.24,
-      "sixty_forty": 103.78
+      "sixty_forty": 104.62
     },
     {
       "date": "2026-09-15",
       "bot": 99.33,
       "spy": 106.77,
       "qqq": 107.66,
-      "sixty_forty": 103.16
+      "sixty_forty": 104.06
     },
     {
       "date": "2026-09-16",
       "bot": 99.34,
       "spy": 106.3,
       "qqq": 107.69,
-      "sixty_forty": 102.87
+      "sixty_forty": 103.78
     },
     {
       "date": "2026-09-17",
       "bot": 98.89,
       "spy": 107.5,
       "qqq": 109.56,
-      "sixty_forty": 103.79
+      "sixty_forty": 104.48
     },
     {
       "date": "2026-09-18",
       "bot": 99.49,
       "spy": 107.64,
       "qqq": 110.25,
-      "sixty_forty": 103.71
+      "sixty_forty": 104.56
     },
     {
       "date": "2026-09-22",
       "bot": 99.61,
       "spy": 109.29,
       "qqq": 114.34,
-      "sixty_forty": 104.8
+      "sixty_forty": 105.52
     },
     {
       "date": "2026-09-23",
       "bot": 99.52,
       "spy": 108.51,
       "qqq": 113.39,
-      "sixty_forty": 103.98
+      "sixty_forty": 105.07
     },
     {
       "date": "2026-09-24",
       "bot": 99.22,
       "spy": 108.42,
       "qqq": 113.37,
-      "sixty_forty": 103.73
+      "sixty_forty": 105.01
     },
     {
       "date": "2026-09-25",
       "bot": 99.49,
       "spy": 109.01,
       "qqq": 113.89,
-      "sixty_forty": 104.14
+      "sixty_forty": 105.36
     },
     {
       "date": "2026-09-29",
       "bot": 99.57,
       "spy": 108.0,
       "qqq": 112.88,
-      "sixty_forty": 103.33
+      "sixty_forty": 104.77
     },
     {
       "date": "2026-09-30",
       "bot": 99.57,
       "spy": 107.77,
       "qqq": 113.16,
-      "sixty_forty": 103.18
+      "sixty_forty": 104.64
     },
     {
       "date": "2026-10-01",
       "bot": 99.64,
       "spy": 107.97,
       "qqq": 113.51,
-      "sixty_forty": 103.38
+      "sixty_forty": 104.75
     },
     {
       "date": "2026-10-02",
       "bot": 99.81,
       "spy": 108.76,
       "qqq": 114.67,
-      "sixty_forty": 103.77
+      "sixty_forty": 105.22
     },
     {
       "date": "2026-10-06",
       "bot": 100.31,
       "spy": 110.1,
       "qqq": 116.21,
-      "sixty_forty": 104.58
+      "sixty_forty": 106.0
     },
     {
       "date": "2026-10-07",
       "bot": 100.34,
       "spy": 109.83,
       "qqq": 115.91,
-      "sixty_forty": 104.41
+      "sixty_forty": 105.84
     },
     {
       "date": "2026-10-08",
       "bot": 100.18,
       "spy": 109.37,
       "qqq": 114.36,
-      "sixty_forty": 104.28
+      "sixty_forty": 105.57
     },
     {
       "date": "2026-10-09",
       "bot": 100.11,
       "spy": 110.03,
       "qqq": 114.92,
-      "sixty_forty": 104.64
+      "sixty_forty": 105.95
     },
     {
       "date": "2026-10-13",
       "bot": 100.28,
       "spy": 109.95,
       "qqq": 113.75,
-      "sixty_forty": 104.65
+      "sixty_forty": 105.91
     },
     {
       "date": "2026-10-14",
       "bot": 100.22,
       "spy": 108.76,
       "qqq": 111.51,
-      "sixty_forty": 104.01
+      "sixty_forty": 105.21
     },
     {
       "date": "2026-10-15",
       "bot": 99.75,
       "spy": 109.07,
       "qqq": 111.36,
-      "sixty_forty": 104.45
+      "sixty_forty": 105.39
     },
     {
       "date": "2026-10-16",
       "bot": 100.03,
       "spy": 107.86,
       "qqq": 108.58,
-      "sixty_forty": 103.74
+      "sixty_forty": 104.69
     },
     {
       "date": "2026-10-20",
       "bot": 99.76,
       "spy": 108.68,
       "qqq": 109.78,
-      "sixty_forty": 104.17
+      "sixty_forty": 105.17
     },
     {
       "date": "2026-10-21",
       "bot": 99.9,
       "spy": 109.25,
       "qqq": 110.94,
-      "sixty_forty": 104.51
+      "sixty_forty": 105.5
     },
     {
       "date": "2026-10-22",
       "bot": 100.04,
       "spy": 107.96,
       "qqq": 107.76,
-      "sixty_forty": 104.12
+      "sixty_forty": 104.75
     },
     {
       "date": "2026-10-23",
       "bot": 99.55,
       "spy": 107.4,
       "qqq": 107.75,
-      "sixty_forty": 103.73
+      "sixty_forty": 104.42
     },
     {
       "date": "2026-10-27",
       "bot": 99.67,
       "spy": 108.77,
       "qqq": 110.33,
-      "sixty_forty": 104.57
+      "sixty_forty": 105.22
     },
     {
       "date": "2026-10-28",
       "bot": 99.92,
       "spy": 109.14,
       "qqq": 111.0,
-      "sixty_forty": 104.7
+      "sixty_forty": 105.44
     },
     {
       "date": "2026-10-29",
       "bot": 100.05,
       "spy": 108.72,
       "qqq": 109.43,
-      "sixty_forty": 104.58
+      "sixty_forty": 105.19
     },
     {
       "date": "2026-10-30",
       "bot": 100.0,
       "spy": 106.8,
       "qqq": 105.63,
-      "sixty_forty": 103.56
+      "sixty_forty": 104.07
     },
     {
       "date": "2026-11-03",
       "bot": 99.3,
       "spy": 106.6,
       "qqq": 104.83,
-      "sixty_forty": 103.41
+      "sixty_forty": 103.96
     },
     {
       "date": "2026-11-04",
       "bot": 99.25,
       "spy": 108.36,
       "qqq": 105.85,
-      "sixty_forty": 104.63
+      "sixty_forty": 104.99
     },
     {
       "date": "2026-11-05",
       "bot": 99.55,
       "spy": 103.59,
       "qqq": 98.98,
-      "sixty_forty": 101.95
+      "sixty_forty": 102.19
     },
     {
       "date": "2026-11-06",
       "bot": 97.43,
       "spy": 103.91,
       "qqq": 100.37,
-      "sixty_forty": 102.11
+      "sixty_forty": 102.38
     },
     {
       "date": "2026-11-10",
       "bot": 98.84,
       "spy": 105.98,
       "qqq": 103.22,
-      "sixty_forty": 103.02
+      "sixty_forty": 103.59
     },
     {
       "date": "2026-11-11",
       "bot": 98.63,
       "spy": 107.37,
       "qqq": 105.61,
-      "sixty_forty": 103.82
+      "sixty_forty": 104.41
     },
     {
       "date": "2026-11-12",
       "bot": 99.29,
       "spy": 106.99,
       "qqq": 105.27,
-      "sixty_forty": 103.33
+      "sixty_forty": 104.19
     },
     {
       "date": "2026-11-13",
       "bot": 99.03,
       "spy": 106.61,
       "qqq": 104.0,
-      "sixty_forty": 103.05
+      "sixty_forty": 103.96
     },
     {
       "date": "2026-11-17",
       "bot": 97.93,
       "spy": 103.51,
       "qqq": 100.5,
-      "sixty_forty": 101.32
+      "sixty_forty": 102.15
     },
     {
       "date": "2026-11-18",
       "bot": 97.46,
       "spy": 103.19,
       "qqq": 100.89,
-      "sixty_forty": 101.25
+      "sixty_forty": 101.96
     },
     {
       "date": "2026-11-19",
       "bot": 97.22,
       "spy": 101.17,
       "qqq": 98.67,
-      "sixty_forty": 100.09
+      "sixty_forty": 100.78
     },
     {
       "date": "2026-11-20",
       "bot": 96.45,
       "spy": 97.48,
       "qqq": 93.08,
-      "sixty_forty": 98.2
+      "sixty_forty": 98.63
     },
     {
       "date": "2026-11-24",
       "bot": 96.7,
       "spy": 101.58,
       "qqq": 97.61,
-      "sixty_forty": 100.59
+      "sixty_forty": 101.02
     },
     {
       "date": "2026-11-25",
       "bot": 96.42,
       "spy": 101.28,
       "qqq": 96.97,
-      "sixty_forty": 100.58
+      "sixty_forty": 100.85
     },
     {
       "date": "2026-11-27",
       "bot": 97.21,
       "spy": 102.92,
       "qqq": 99.58,
-      "sixty_forty": 101.4
+      "sixty_forty": 101.81
     },
     {
       "date": "2026-12-01",
       "bot": 97.49,
       "spy": 104.44,
       "qqq": 102.49,
-      "sixty_forty": 101.87
+      "sixty_forty": 102.71
     },
     {
       "date": "2026-12-02",
       "bot": 97.9,
       "spy": 104.41,
       "qqq": 101.92,
-      "sixty_forty": 101.85
+      "sixty_forty": 102.69
     },
     {
       "date": "2026-12-03",
       "bot": 97.94,
       "spy": 104.46,
       "qqq": 102.82,
-      "sixty_forty": 101.89
+      "sixty_forty": 102.72
+    },
+    {
+      "date": "2026-12-04",
+      "bot": 98.02,
+      "spy": 102.89,
+      "qqq": 100.11,
+      "sixty_forty": 101.79
     }
   ],
   "positions": [
     {
-      "symbol": "XLK",
-      "qty": 26.432812,
-      "market_value": 4244.58,
-      "avg_entry_price": 176.19,
-      "current_price": 160.58,
-      "unrealized_pl": -412.64,
-      "unrealized_pl_pct": -8.86
-    },
-    {
       "symbol": "QQQ",
       "qty": 10.388933,
-      "market_value": 6797.79,
+      "market_value": 6727.98,
       "avg_entry_price": 687.52,
-      "current_price": 654.33,
-      "unrealized_pl": -344.86,
-      "unrealized_pl_pct": -4.83
+      "current_price": 647.61,
+      "unrealized_pl": -414.67,
+      "unrealized_pl_pct": -5.81
+    },
+    {
+      "symbol": "XLK",
+      "qty": 26.432812,
+      "market_value": 4250.66,
+      "avg_entry_price": 176.19,
+      "current_price": 160.81,
+      "unrealized_pl": -406.56,
+      "unrealized_pl_pct": -8.73
     },
     {
       "symbol": "SPY",
       "qty": 11.563493,
-      "market_value": 8416.49,
+      "market_value": 8419.15,
       "avg_entry_price": 755.87,
-      "current_price": 727.85,
-      "unrealized_pl": -324.06,
-      "unrealized_pl_pct": -3.71
+      "current_price": 728.08,
+      "unrealized_pl": -321.4,
+      "unrealized_pl_pct": -3.68
     },
     {
       "symbol": "VGK",
@@ -945,47 +952,47 @@
     {
       "symbol": "XLE",
       "qty": 67.10655,
-      "market_value": 4217.65,
+      "market_value": 4221.67,
       "avg_entry_price": 65.89,
-      "current_price": 62.85,
-      "unrealized_pl": -204.23,
-      "unrealized_pl_pct": -4.62
+      "current_price": 62.91,
+      "unrealized_pl": -200.21,
+      "unrealized_pl_pct": -4.53
     },
     {
       "symbol": "EEM",
       "qty": 71.729945,
-      "market_value": 4238.52,
+      "market_value": 4241.39,
       "avg_entry_price": 61.47,
-      "current_price": 59.09,
-      "unrealized_pl": -170.93,
-      "unrealized_pl_pct": -3.88
+      "current_price": 59.13,
+      "unrealized_pl": -168.06,
+      "unrealized_pl_pct": -3.81
     },
     {
       "symbol": "IWM",
       "qty": 21.141838,
-      "market_value": 5830.07,
+      "market_value": 5830.92,
       "avg_entry_price": 282.06,
-      "current_price": 275.76,
-      "unrealized_pl": -133.2,
-      "unrealized_pl_pct": -2.23
+      "current_price": 275.8,
+      "unrealized_pl": -132.35,
+      "unrealized_pl_pct": -2.22
     },
     {
       "symbol": "XLF",
       "qty": 67.10655,
-      "market_value": 3786.15,
+      "market_value": 3788.16,
       "avg_entry_price": 57.75,
-      "current_price": 56.42,
-      "unrealized_pl": -89.27,
-      "unrealized_pl_pct": -2.3
+      "current_price": 56.45,
+      "unrealized_pl": -87.26,
+      "unrealized_pl_pct": -2.25
     },
     {
       "symbol": "TLT",
       "qty": 24.410566,
-      "market_value": 1964.81,
+      "market_value": 1966.03,
       "avg_entry_price": 81.44,
-      "current_price": 80.49,
-      "unrealized_pl": -23.08,
-      "unrealized_pl_pct": -1.16
+      "current_price": 80.54,
+      "unrealized_pl": -21.86,
+      "unrealized_pl_pct": -1.1
     }
   ],
   "recent_orders": [
